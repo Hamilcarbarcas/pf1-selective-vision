@@ -39,13 +39,13 @@ Decide which tokens can see a token, one observer at a time.
 - A tracking spell lets its caster see a creature through walls for as long as the buff lasts.
 - A mistake gets fixed: hand an observer back their normal vision.
 
-Everything is set from the token HUD, or by other modules through the [API](#api).
+Everything is set from the token configuration, or by other modules through the [API](#api).
 
 ## Using it
 
-Right-click the token to be seen (or hidden), then click the **Selective Vision** button (a
-partly closed eye) on the token HUD. GM only. The button is highlighted when the token has rules
-in effect.
+Open the configuration of the token to be seen (or hidden) and go to the **Vision** tab. GM only.
+The **Selective Vision** section at the bottom shows how many rules the token has in effect;
+click **Open** for the apply panel.
 
 ### Apply panel
 
@@ -110,7 +110,6 @@ shortly after.
 
 | Setting | Scope | Default | |
 |---|---|---|---|
-| Token HUD button column | Per user | Right | Which side of the token HUD the button sits on. |
 | Grants reveal hidden tokens | World | On | A grant can show a GM-hidden token to the observers it names. |
 
 ## API

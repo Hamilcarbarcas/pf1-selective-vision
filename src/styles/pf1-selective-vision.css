@@ -1,4 +1,4 @@
-/* Every selector is scoped to this module's windows or its HUD button. */
+/* Every selector is scoped to this module's windows or its token config section. */
 
 /* -------------------------------------------- */
 /*  Shared badges (§7.2, §7.3)                  */
@@ -269,4 +269,22 @@
 
 .pfsv-rules .pfsv-rule-buttons button {
   flex: 1;
+}
+
+/* -------------------------------------------- */
+/*  Token config section (§7.1)                 */
+/* -------------------------------------------- */
+
+.application.sheet .pfsv-token-config .form-fields {
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.application.sheet .pfsv-token-config .pfsv-tc-count {
+  flex: 1;
+}
+
+.application.sheet .pfsv-token-config .pfsv-tc-open {
+  flex: none;
+  width: auto;
 }

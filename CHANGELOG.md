@@ -12,10 +12,11 @@ matching each release tag.
   all observers.
 - Rules combine by priority, then by which was applied most recently.
 - Lifetimes: until removed, until the target moves, a number of rounds, or while a buff is active.
-- **Selective Vision** button on the token HUD (GM): an apply panel with an observer checklist,
-  and a rules window listing every rule on the token, with editing and removal.
+- **Selective Vision** section on the token configuration's Vision tab (GM): an apply panel with
+  an observer checklist, and a rules window listing every rule on the token, with editing and
+  removal.
 - GM-only marker on tokens carrying a manual rule.
-- Settings for the HUD button's column and whether grants reveal GM-hidden tokens.
+- Setting for whether grants reveal GM-hidden tokens.
 - API at `game.modules.get("pf1-selective-vision").api` and the `pf1SelectiveVision.changed` hook.
 
 Earlier releases: see the [GitHub Releases page](https://github.com/Hamilcarbarcas/pf1-selective-vision/releases).

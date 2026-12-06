@@ -1,19 +1,17 @@
 {
   "PF1SV": {
     "Settings": {
-      "HudColumn": {
-        "Name": "Token HUD button column",
-        "Hint": "Which side of the token HUD the Selective Vision button sits on.",
-        "Right": "Right",
-        "Left": "Left"
-      },
       "RevealHidden": {
         "Name": "Grants reveal hidden tokens",
         "Hint": "A grant can show a GM-hidden token to the observers it names."
       }
     },
-    "Hud": {
-      "Button": "Selective Vision"
+    "TokenConfig": {
+      "Legend": "Selective Vision",
+      "Rules": "Rules",
+      "Count": "{count} active",
+      "None": "None",
+      "Open": "Open"
     },
     "Kind": {
       "grant": "Grant",

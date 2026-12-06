@@ -3,7 +3,7 @@ import { primeSettingsCache, registerSettings } from "./settings.mjs";
 import { registerVisibility } from "./visibility.mjs";
 import { registerLifetimeHooks, sweep } from "./lifetime.mjs";
 import { registerSocket } from "./socket.mjs";
-import { registerHud } from "./hud.mjs";
+import { registerTokenConfig } from "./token-config.mjs";
 import { registerMarker } from "./marker.mjs";
 import { registerWindowSync } from "./apps/sync.mjs";
 import { api } from "./api.mjs";
@@ -21,7 +21,7 @@ Hooks.once("init", () => {
   registerLifetimeHooks();
   registerWindowSync();
   registerSocket();
-  registerHud();
+  registerTokenConfig();
   registerMarker();
 
   game.modules.get(MODULE_ID).api = api;

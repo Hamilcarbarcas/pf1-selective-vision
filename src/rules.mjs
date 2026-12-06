@@ -265,6 +265,16 @@ export function hasLiveRule(doc, predicate = () => true) {
   return false;
 }
 
+export function liveRuleCount(doc) {
+  const idx = indexFor(doc);
+  if (!idx) return 0;
+  let count = 0;
+  for (const list of idx.values()) {
+    for (const rule of list) if (isLive(rule, doc)) count++;
+  }
+  return count;
+}
+
 export function findRule(doc, ruleId) {
   const idx = indexFor(doc);
   if (!idx) return null;

@@ -1,7 +1,7 @@
 {
   "id": "pf1-selective-vision",
   "title": "PF1 Selective Vision",
-  "description": "<p>Per-observer token visibility for Pathfinder 1e. Reveal a token to only some tokens (a pinpointed invisible creature shown as an outline to whoever passed Perception), hide it from some, or hand vision back, from the token HUD or through an API other modules can use.</p>",
+  "description": "<p>Per-observer token visibility for Pathfinder 1e. Reveal a token to only some tokens (a pinpointed invisible creature shown as an outline to whoever passed Perception), hide it from some, or hand vision back, from the token configuration or through an API other modules can use.</p>",
   "authors": [
     {
       "name": "Hamilcarbarcas",
