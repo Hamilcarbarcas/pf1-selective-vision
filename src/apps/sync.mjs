@@ -5,6 +5,7 @@
 import { MODULE_ID } from "../const.mjs";
 import { ApplyPanel } from "./apply-panel.mjs";
 import { RulesWindow } from "./rules-window.mjs";
+import { movedKeys } from "../lifetime.mjs";
 
 function* openWindows() {
   for (const app of foundry.applications.instances.values()) {
@@ -17,7 +18,7 @@ const renderAll = foundry.utils.debounce(() => {
 }, 100);
 
 function onUpdateToken(doc, changes) {
-  const relevant = changes.flags?.[MODULE_ID] !== undefined || "name" in changes || "x" in changes || "y" in changes;
+  const relevant = changes.flags?.[MODULE_ID] !== undefined || "name" in changes || movedKeys(changes);
   if (!relevant) return;
   for (const app of openWindows()) {
     if (app.targetDoc === doc || (app instanceof ApplyPanel && app.targetDoc.parent === doc.parent)) app.render();

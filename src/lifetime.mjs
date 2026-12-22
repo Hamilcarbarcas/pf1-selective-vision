@@ -29,6 +29,10 @@ async function sweepNow() {
 /** Remove ended and orphaned rules everywhere. Active GM only. §6.1 */
 export const sweep = foundry.utils.debounce(sweepNow, 500);
 
+/** "Until the target moves" also ends on an elevation or Level change. §6 */
+export const movedKeys = (changes) =>
+  "x" in changes || "y" in changes || "elevation" in changes || "level" in changes;
+
 function onUpdateToken(doc, changes) {
   const diff = changes.flags?.[MODULE_ID];
   if (diff !== undefined) {
@@ -36,7 +40,7 @@ function onUpdateToken(doc, changes) {
     refreshToken(doc);
     Hooks.callAll(HOOK_CHANGED, doc, diff);
   }
-  if (("x" in changes || "y" in changes) && storedRules(doc)) {
+  if (movedKeys(changes) && storedRules(doc)) {
     refreshToken(doc);
     sweep();
   }

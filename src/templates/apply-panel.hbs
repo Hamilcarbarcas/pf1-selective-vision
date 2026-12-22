@@ -73,6 +73,13 @@
     </div>
   </fieldset>
 
+  {{#if hasLevels}}
+  <label class="{{css}}all-levels">
+    <input type="checkbox" data-all-levels {{checked allLevels}}>
+    {{localize "PF1SV.Apply.AllLevels"}}
+  </label>
+  {{/if}}
+
   <div class="{{css}}check-bar">
     <button type="button" data-action="checkSelected">
       <i class="fa-solid fa-object-group" inert></i> {{localize "PF1SV.Apply.CheckSelected"}}

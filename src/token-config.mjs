@@ -20,11 +20,12 @@ function onRenderTokenConfig(app, html) {
   const doc = app.document;
   // Rules live on placed tokens; a prototype has no scene to hold observers.
   if (!(doc instanceof foundry.documents.TokenDocument) || !doc.parent) return;
-  const root = html instanceof HTMLElement ? html : html?.[0];
-  const tab = root?.querySelector('.tab[data-tab="vision"]');
+  // Runs on every render: a partial render of the vision part drops the section.
+  const tab = html.querySelector('.tab[data-tab="vision"]');
   if (!tab || tab.querySelector(`.${SECTION}`)) return;
 
-  const section = document.createElement("fieldset");
+  // The window may be detached into its own browser window.
+  const section = html.ownerDocument.createElement("fieldset");
   section.className = SECTION;
   section.innerHTML = `
     <legend>${game.i18n.localize("PF1SV.TokenConfig.Legend")}</legend>

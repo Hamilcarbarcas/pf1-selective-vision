@@ -2,10 +2,11 @@
  * Apply panel: one target, a control bar, and an observer checklist. DESIGN.md §7.2.
  */
 
-import { ALL_KEY, CSS, PRIORITY, SOURCE_MANUAL, TEMPLATES } from "../const.mjs";
+import { ALL_KEY, CSS, MODULE_ID, PRIORITY, SOURCE_MANUAL, TEMPLATES } from "../const.mjs";
 import { defaultSense, senses, verdictFor, winningFor } from "../rules.mjs";
 import { ruleSummary, senseLabels, sourceLabel } from "../labels.mjs";
 import { api } from "../api.mjs";
+import { KEYS } from "../settings.mjs";
 import { RulesWindow } from "./rules-window.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -111,8 +112,12 @@ export class ApplyPanel extends HandlebarsApplicationMixin(ApplicationV2) {
     const draft = this.draft;
     const senseNames = senseLabels();
 
+    const hasLevels = (doc.parent?.levels.size ?? 0) > 1;
+    const allLevels = !hasLevels || game.settings.get(MODULE_ID, KEYS.allLevels);
+
+    // A checked observer stays listed, so Apply never acts on a row that isn't shown.
     const observers = (doc.parent?.tokens.contents ?? [])
-      .filter((t) => t !== doc)
+      .filter((t) => t !== doc && (allLevels || t.level === doc.level || draft.checked.has(t.id)))
       .map((t) => ({
         id: t.id,
         name: t.name,
@@ -143,6 +148,8 @@ export class ApplyPanel extends HandlebarsApplicationMixin(ApplicationV2) {
         state: badge(winningFor(doc, [ALL_KEY]), senseNames),
       },
       observers,
+      hasLevels,
+      allLevels,
     });
   }
 
@@ -151,6 +158,10 @@ export class ApplyPanel extends HandlebarsApplicationMixin(ApplicationV2) {
     for (const el of this.element.querySelectorAll("[data-field]")) {
       el.addEventListener("change", (ev) => this.#onField(ev.currentTarget));
     }
+    this.element.querySelector("[data-all-levels]")?.addEventListener("change", async (ev) => {
+      await game.settings.set(MODULE_ID, KEYS.allLevels, ev.currentTarget.checked);
+      this.render();
+    });
     for (const el of this.element.querySelectorAll("input[data-observer]")) {
       el.addEventListener("change", (ev) => {
         const box = ev.currentTarget;

@@ -56,13 +56,14 @@
       "Label": "Note"
     },
     "Hint": {
-      "Walls": "Off: seen through walls. Darkness never blocks a grant.",
+      "Walls": "Off: seen through walls and floors. Darkness never blocks a grant.",
       "Priority": "Highest wins; ties go to the newest.",
       "Tag": "A new rule replaces an older one with the same tag."
     },
     "Apply": {
       "Title": "Selective Vision: {name}",
       "CheckSelected": "Check selected",
+      "AllLevels": "Show observers on all Levels",
       "EditRule": "Click to edit. Right-click to remove.",
       "RemoveTitle": "Remove rule",
       "RemoveContent": "Remove <strong>{rule}</strong> ({source}) for {observer}? A lower-priority rule may take over.",
@@ -87,8 +88,7 @@
     },
     "Relay": {
       "Failed": "Selective Vision: could not save the rule ({error}).",
-      "NoGM": "a GM must be connected",
-      "Timeout": "the GM did not respond"
+      "NoGM": "a GM must be connected"
     }
   }
 }

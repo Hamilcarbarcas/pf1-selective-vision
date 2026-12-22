@@ -10,6 +10,7 @@ import { refreshAllRuled } from "./refresh.mjs";
 
 export const KEYS = Object.freeze({
   revealHidden: "revealHidden",
+  allLevels: "allLevels",
 });
 
 let revealHiddenCache = true;
@@ -28,6 +29,14 @@ export function registerSettings() {
       revealHiddenCache = !!value;
       refreshAllRuled();
     },
+  });
+
+  // Set from the apply panel's checkbox.
+  game.settings.register(MODULE_ID, KEYS.allLevels, {
+    scope: "user",
+    config: false,
+    type: Boolean,
+    default: true,
   });
 }
 

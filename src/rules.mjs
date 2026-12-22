@@ -111,7 +111,9 @@ export function buildLifetime(lifetime, targetDoc) {
   let buff = lt.buff ?? null;
   if (buff && typeof buff !== "string") buff = buff.uuid ?? null;
   return {
-    anchor: lt.targetMoves ? { x: targetDoc.x, y: targetDoc.y } : null,
+    anchor: lt.targetMoves
+      ? { x: targetDoc.x, y: targetDoc.y, elevation: targetDoc.elevation, level: targetDoc.level }
+      : null,
     expiresAt: seconds > 0 ? game.time.worldTime + seconds : null,
     buff: buff || null,
   };
@@ -213,10 +215,17 @@ function buffActive(uuid) {
   return active;
 }
 
+/** Anchors written before elevation and level were stored compare x and y only. */
+function moved(anchor, targetDoc) {
+  if (anchor.x !== targetDoc.x || anchor.y !== targetDoc.y) return true;
+  if ("elevation" in anchor && anchor.elevation !== targetDoc.elevation) return true;
+  return "level" in anchor && anchor.level !== targetDoc.level;
+}
+
 export function isLive(rule, targetDoc) {
   const lt = rule.lifetime;
   if (!lt) return true;
-  if (lt.anchor && (lt.anchor.x !== targetDoc.x || lt.anchor.y !== targetDoc.y)) return false;
+  if (lt.anchor && moved(lt.anchor, targetDoc)) return false;
   if (lt.expiresAt != null && game.time.worldTime >= lt.expiresAt) return false;
   if (lt.buff && !buffActive(lt.buff)) return false;
   return true;
@@ -301,7 +310,7 @@ export function applyUpdate(doc, keys, rule, { replace = true } = {}) {
     if (replace) {
       for (const [id, old] of Object.entries(stored[key] ?? {})) {
         if (old?.source === rule.source && (old?.tag ?? "") === rule.tag) {
-          update[`${RULES_PATH}.${key}.-=${id}`] = null;
+          update[`${RULES_PATH}.${key}.${id}`] = _del;
         }
       }
     }
@@ -329,10 +338,10 @@ export function removalUpdate(doc, predicate) {
     const doomed = ids.filter((id) => predicate(group[id], id, key));
     remaining += ids.length - doomed.length;
     if (!doomed.length) continue;
-    if (doomed.length === ids.length) update[`${RULES_PATH}.-=${key}`] = null;
-    else for (const id of doomed) update[`${RULES_PATH}.${key}.-=${id}`] = null;
+    if (doomed.length === ids.length) update[`${RULES_PATH}.${key}`] = _del;
+    else for (const id of doomed) update[`${RULES_PATH}.${key}.${id}`] = _del;
   }
-  if (Object.keys(update).length && !remaining) return { [`flags.${MODULE_ID}.-=rules`]: null };
+  if (Object.keys(update).length && !remaining) return { [RULES_PATH]: _del };
   return update;
 }
 

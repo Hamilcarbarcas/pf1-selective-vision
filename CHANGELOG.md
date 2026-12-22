@@ -17,6 +17,13 @@ matching each release tag.
   removal.
 - GM-only marker on tokens carrying a manual rule.
 - Setting for whether grants reveal GM-hidden tokens.
+- **Show observers on all Levels** in the apply panel, for scenes with several Levels. On by default.
 - API at `game.modules.get("pf1-selective-vision").api` and the `pf1SelectiveVision.changed` hook.
+
+### Changed
+- Requires Foundry VTT v14 and Pathfinder 1e v12.0 or later.
+- Scene Levels: a grant with walls blocking is also blocked by floors between Levels; a grant that
+  ignores walls shows the token on any Level.
+- "Until the target moves" also ends when the target changes elevation or Level.
 
 Earlier releases: see the [GitHub Releases page](https://github.com/Hamilcarbarcas/pf1-selective-vision/releases).

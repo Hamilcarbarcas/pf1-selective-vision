@@ -106,6 +106,12 @@
   gap: 0.375rem;
 }
 
+.pfsv-apply .pfsv-all-levels {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
 .pfsv-apply .pfsv-check-bar button,
 .pfsv-apply .pfsv-footer button {
   flex: 1;
